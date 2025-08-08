@@ -36,8 +36,8 @@ public class MergeSortedArray{
         int lenItr = 0;
         int tempL1 = 0;
         int tempL2=0;
-        while (lenItr<=len3 && tempL1<=len1 && tempL2<=len2){
-            if (arr2[tempL2]>arr1[tempL1]){
+        while (tempL1<len1 && tempL2<len2){
+            if(arr2[tempL2]>arr1[tempL1]){
                 finalArray[lenItr]=arr1[tempL1];
                 tempL1+=1;
             }else {
@@ -45,6 +45,12 @@ public class MergeSortedArray{
                 tempL2+=1;
             }
             lenItr+=1;
+        }
+        while (tempL1<len1){
+            finalArray[lenItr++]=arr1[tempL1++];
+        }
+        while (tempL2<len2){
+            finalArray[lenItr++]=arr2[tempL2++];
         }
 
         return finalArray;
